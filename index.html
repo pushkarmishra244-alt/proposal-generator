@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Proposal Generator — Ezsites</title>
+<meta name="description" content="Build a polished client proposal with scope, deliverables, timeline and pricing. Live preview, print to PDF, save drafts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f7ead9;color:#241611}
+header{padding:20px 5vw;display:flex;justify-content:space-between;align-items:center;gap:14px;background:#241611;color:#f7ead9}
+.logo{font-family:Fraunces,serif;font-weight:900;font-size:clamp(24px,4vw,38px)}.logo span{color:#ff7a45}.logo small{display:block;font-family:Inter;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#cbb59c}
+.pill{border:2px solid #ff7a45;color:#ffb08a;border-radius:999px;padding:8px 14px;font-weight:800;white-space:nowrap}
+main{max-width:1320px;margin:auto;padding:28px 20px 50px}
+h1{font-family:Fraunces,serif;font-size:clamp(34px,5vw,56px);line-height:1;margin:6px 0}h1 em{color:#d64f1e}
+.sub{line-height:1.6;max-width:700px;color:#5c4633}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;margin-top:22px}
+.card{background:#fffdf8;border:2px solid #241611;border-radius:20px;padding:20px;box-shadow:5px 5px 0 #241611;margin-bottom:20px}
+.card h2{font-family:Fraunces,serif;margin:0 0 4px;font-size:22px}
+label{font-weight:800;font-size:13px;display:block;margin:13px 0 6px}
+input,textarea,select{width:100%;padding:11px 12px;border:2px solid #d8c3a5;border-radius:11px;font:inherit;background:#fff}input:focus,textarea:focus{outline:2px solid #ff7a45;border-color:#ff7a45}
+textarea{min-height:76px;resize:vertical;line-height:1.55}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rowline{display:grid;grid-template-columns:1fr 38px;gap:8px;margin:8px 0}
+.priceline{display:grid;grid-template-columns:1fr 70px 110px 38px;gap:8px;margin:8px 0}
+.timelineRow{display:grid;grid-template-columns:120px 1fr 38px;gap:8px;margin:8px 0}
+.xbtn{border:2px solid #241611;background:#fff;border-radius:10px;font-weight:900;cursor:pointer}.xbtn:hover{background:#ffd9c7}
+.btn{border:2px solid #241611;background:#d64f1e;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer;font:inherit}
+.btn.alt{background:#fff;color:#241611}.btn.dark{background:#241611}.btn:active{transform:translateY(2px)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hint{font-size:13px;color:#7a5f47;line-height:1.55}
+.draft{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid #e3cfb2;border-radius:12px;padding:10px 13px;margin:8px 0;background:#fff}
+.draft button{border:1.5px solid #241611;background:#fff;border-radius:8px;padding:6px 11px;font-weight:800;cursor:pointer}
+/* Proposal preview (A4-ish) */
+.previewWrap{position:sticky;top:18px}
+.sheet{background:#fff;border:2px solid #241611;border-radius:8px;box-shadow:8px 8px 0 rgba(36,22,17,.25);padding:44px 42px;min-height:760px}
+.sheet .brand{font-family:Fraunces,serif;font-weight:900;font-size:22px}.sheet .brand span{color:#d64f1e}
+.sheet .rule{height:5px;background:linear-gradient(90deg,#d64f1e,#ffb08a);border-radius:99px;margin:14px 0 22px}
+.sheet h2{font-family:Fraunces,serif;font-size:32px;line-height:1.1;margin:0 0 6px}
+.sheet .meta{color:#7a5f47;font-size:14px;line-height:1.7}
+.sheet h3{font-family:Fraunces,serif;font-size:19px;margin:26px 0 8px;border-bottom:2px solid #f0ddc4;padding-bottom:5px}
+.sheet p,.sheet li{line-height:1.65;color:#3a2a1e}
+.sheet ul{margin:6px 0;padding-left:20px}
+.sheet table{width:100%;border-collapse:collapse;margin-top:8px}
+.sheet th,.sheet td{padding:9px 8px;border-bottom:1px solid #eee0cb;text-align:left;font-size:14.5px}
+.sheet th{color:#7a5f47;text-transform:uppercase;font-size:11.5px;letter-spacing:.07em}
+.sheet td:last-child,.sheet th:last-child{text-align:right}
+.sheet .totalRow td{font-weight:900;font-size:17px;border-top:3px solid #241611;border-bottom:0}
+.sheet .sign{margin-top:34px;display:flex;justify-content:space-between;gap:20px;color:#5c4633;font-size:14px}
+.foot{text-align:center;padding:26px}.foot a{color:#d64f1e;font-weight:800}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#241611;color:#fff;padding:13px 20px;border-radius:999px;font-weight:800;transition:.25s;z-index:9}.toast.show{transform:translate(-50%,0)}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.previewWrap{position:static}.pill{display:none}.sheet{padding:28px 22px}.priceline{grid-template-columns:1fr 60px 90px 36px}.timelineRow{grid-template-columns:1fr 36px}.timelineRow input:first-child{grid-column:1/-1}}
+@media print{body{background:#fff}header,main>h1,main>.sub,.editor,.foot,.toast{display:none!important}main{padding:0}.layout{display:block}.previewWrap{position:static}.sheet{border:0;box-shadow:none;padding:10px;min-height:auto}}
+</style></head><body>
+<header><div class="logo"><small>Ezsites · Freelancer tool</small>Proposal <span>Generator</span></div><div class="pill">Client ko impress karo ✍️</div></header>
+<main>
+<h1>A proposal that<br><em>wins the client.</em></h1>
+<p class="sub">Fill the left side, watch a polished proposal build itself on the right. Print it to PDF, copy it as text for WhatsApp/email, and save drafts for repeat clients. A sample proposal is preloaded — edit anything.</p>
+
+<div class="layout">
+<div class="editor">
+<section class="card"><h2>Client &amp; project</h2>
+<div class="grid2">
+<div><label>Your name / brand</label><input id="f_brand"></div>
+<div><label>Your contact (phone / email)</label><input id="f_contact"></div>
+<div><label>Client name</label><input id="f_client"></div>
+<div><label>Client business</label><input id="f_business"></div>
+</div>
+<label>Project title</label><input id="f_title">
+<label>Introduction (2–3 lines: their problem → your solution)</label><textarea id="f_intro"></textarea>
+<div class="grid2">
+<div><label>Proposal date</label><input type="date" id="f_date"></div>
+<div><label>Valid for (days)</label><input type="number" id="f_valid" min="1" max="90"></div>
+</div></section>
+
+<section class="card"><h2>Scope of work</h2><div id="scopeList"></div>
+<button class="btn alt" id="addScope">+ Add scope item</button>
+<h2 style="margin-top:22px">Deliverables</h2><div id="delList"></div>
+<button class="btn alt" id="addDel">+ Add deliverable</button></section>
+
+<section class="card"><h2>Timeline</h2><div id="timeList"></div>
+<button class="btn alt" id="addTime">+ Add phase</button></section>
+
+<section class="card"><h2>Pricing</h2>
+<p class="hint" style="margin:0">Item · quantity · rate (₹). Totals, discount and tax calculate live.</p>
+<div id="priceList"></div>
+<button class="btn alt" id="addPrice">+ Add pricing row</button>
+<div class="grid2">
+<div><label>Discount (%)</label><input type="number" id="f_discount" min="0" max="100"></div>
+<div><label>Tax / GST (%) — 0 if none</label><input type="number" id="f_tax" min="0" max="40"></div>
+<div><label>Advance to start (%)</label><input type="number" id="f_advance" min="0" max="100"></div>
+<div><label>Currency symbol</label><input id="f_currency" maxlength="3"></div>
+</div></section>
+
+<section class="card"><h2>Terms</h2>
+<label>Terms &amp; conditions (one per line)</label><textarea id="f_terms" style="min-height:130px"></textarea>
+<div class="actions">
+<button class="btn" id="printBtn">🖨 Print / Save PDF</button>
+<button class="btn dark" id="copyBtn">Copy as text</button>
+<button class="btn alt" id="sampleBtn">Restore sample</button>
+</div>
+<p class="hint">Print tip: in the print dialog choose “Save as PDF”, A4, and turn off headers/footers for a clean document.</p>
+</section>
+
+<section class="card"><h2>Saved drafts</h2>
+<p class="hint" style="margin:0">Drafts live in this browser (localStorage). Your current work also auto-saves as you type.</p>
+<div class="actions"><button class="btn alt" id="saveDraft">💾 Save current as draft</button></div>
+<div id="draftList" style="margin-top:10px"></div>
+</section>
+</div>
+
+<aside class="previewWrap"><div class="sheet" id="sheet"></div></aside>
+</div>
+</main>
+<footer class="foot">Built by <a href="https://pushkar-portfolio-six.vercel.app" target="_blank" rel="noopener">Pushkar Mishra · Ezsites</a> — websites &amp; software for local businesses.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SAMPLE={brand:"Pushkar Mishra · Ezsites",contact:"+91 98765 43210 · hello@ezsites.tech",client:"Ramesh Kumar",business:"FitZone Gym, Kankarbagh",
+title:"Website + Member Enquiry System for FitZone Gym",
+intro:"FitZone has great equipment and trainers, but new members mostly find you by walking past. This proposal covers a fast, mobile-first website that shows your plans, trainers and timings — and turns Google searches into WhatsApp enquiries and trial bookings.",
+date:new Date().toISOString().slice(0,10),valid:15,discount:0,tax:0,advance:40,currency:"₹",
+scope:["Design a mobile-first website (Home, Plans, Trainers, Gallery, Contact)","WhatsApp enquiry + free-trial booking button on every page","Google Maps location, timings and click-to-call","Photo gallery and member testimonial section","Basic SEO so the gym appears for local searches","Deploy live on fast hosting with your domain connected"],
+deliverables:["Live website URL + all source files","Admin guide (PDF) for updating prices and photos","30 days of free small updates after launch","Google Business Profile link setup assistance"],
+timeline:[["Day 1–2","Content collection: photos, plans, trainer details"],["Day 3–4","Design + first live concept for your review"],["Day 5","Revisions and final content"],["Day 6–7","Testing, deployment and handover"]],
+pricing:[["Complete business website",1,4999],["WhatsApp booking setup",1,0],["Domain + hosting guidance",1,0]],
+terms:"40% advance to start; balance on launch day.\nContent (photos, prices, timings) to be provided by the client.\nTwo revision rounds included; extra features quoted separately.\nDomain and hosting are in the client's name and paid directly to the provider.\nThis proposal is valid for the period mentioned above."};
+let state;
+try{state=JSON.parse(localStorage.getItem("ez-proposal-current"))||structuredClone(SAMPLE)}catch(e){state=structuredClone(SAMPLE)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
+function money(n){return state.currency+(Math.round(n)).toLocaleString("en-IN")}
+function totals(){const sub=state.pricing.reduce((a,p)=>a+(+p[1]||0)*(+p[2]||0),0);
+ const disc=sub*(+state.discount||0)/100,taxed=(sub-disc)*(+state.tax||0)/100;
+ return{sub,disc,taxed,total:sub-disc+taxed,advance:(sub-disc+taxed)*(+state.advance||0)/100}}
+function save(){localStorage.setItem("ez-proposal-current",JSON.stringify(state))}
+function fmtDate(d){return d?new Date(d+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}):""}
+function renderPreview(){
+ const t=totals();
+ const validTill=state.date?new Date(new Date(state.date+"T00:00").getTime()+(+state.valid||0)*864e5).toISOString().slice(0,10):"";
+ $("sheet").innerHTML=
+ '<div class="brand">'+esc(state.brand.split("·")[0].trim())+(state.brand.includes("·")?' <span>· '+esc(state.brand.split("·").slice(1).join("·").trim())+'</span>':"")+'</div><div class="rule"></div>'
+ +'<h2>'+esc(state.title)+'</h2>'
+ +'<div class="meta">Prepared for <b>'+esc(state.client)+'</b>'+(state.business?", "+esc(state.business):"")+'<br>Date: '+fmtDate(state.date)+' · Valid till: '+fmtDate(validTill)+'<br>Contact: '+esc(state.contact)+'</div>'
+ +'<h3>Introduction</h3><p>'+esc(state.intro)+'</p>'
+ +'<h3>Scope of work</h3><ul>'+state.scope.filter(Boolean).map(s=>"<li>"+esc(s)+"</li>").join("")+'</ul>'
+ +'<h3>Deliverables</h3><ul>'+state.deliverables.filter(Boolean).map(s=>"<li>"+esc(s)+"</li>").join("")+'</ul>'
+ +'<h3>Timeline</h3><table><thead><tr><th>When</th><th>What happens</th></tr></thead><tbody>'
+ +state.timeline.filter(r=>r[0]||r[1]).map(r=>"<tr><td><b>"+esc(r[0])+"</b></td><td>"+esc(r[1])+"</td></tr>").join("")+'</tbody></table>'
+ +'<h3>Investment</h3><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>'
+ +state.pricing.filter(p=>p[0]).map(p=>"<tr><td>"+esc(p[0])+"</td><td>"+esc(p[1])+"</td><td>"+((+p[2]||0)===0?"Included":money(+p[2]))+"</td><td>"+money((+p[1]||0)*(+p[2]||0))+"</td></tr>").join("")
+ +'<tr><td colspan="3">Subtotal</td><td>'+money(t.sub)+'</td></tr>'
+ +(t.disc?'<tr><td colspan="3">Discount ('+esc(state.discount)+'%)</td><td>− '+money(t.disc)+'</td></tr>':"")
+ +(t.taxed?'<tr><td colspan="3">Tax ('+esc(state.tax)+'%)</td><td>+ '+money(t.taxed)+'</td></tr>':"")
+ +'<tr class="totalRow"><td colspan="3">Total investment</td><td>'+money(t.total)+'</td></tr></tbody></table>'
+ +'<p><b>To get started:</b> '+esc(state.advance)+'% advance ('+money(t.advance)+'), balance of '+money(t.total-t.advance)+' on launch.</p>'
+ +'<h3>Terms</h3><ul>'+state.terms.split("\n").filter(Boolean).map(s=>"<li>"+esc(s)+"</li>").join("")+'</ul>'
+ +'<div class="sign"><div>Prepared by<br><b>'+esc(state.brand)+'</b><br>'+esc(state.contact)+'</div><div>Accepted by<br><b>'+esc(state.client)+'</b><br>Signature &amp; date: ____________</div></div>';
+}
+function listEditor(elId,arr,placeholder){
+ $(elId).innerHTML=arr.map((v,i)=>'<div class="rowline"><input data-i="'+i+'" value="'+esc(v)+'" placeholder="'+placeholder+'"><button class="xbtn" data-del="'+i+'">✕</button></div>').join("");
+ $(elId).querySelectorAll("input").forEach(inp=>inp.oninput=()=>{arr[+inp.dataset.i]=inp.value;save();renderPreview()});
+ $(elId).querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{arr.splice(+b.dataset.del,1);refreshEditors();save();renderPreview()});
+}
+function refreshEditors(){
+ listEditor("scopeList",state.scope,"Scope item…");
+ listEditor("delList",state.deliverables,"Deliverable…");
+ $("timeList").innerHTML=state.timeline.map((r,i)=>'<div class="timelineRow"><input data-i="'+i+'" data-f="0" value="'+esc(r[0])+'" placeholder="Day 1–2"><input data-i="'+i+'" data-f="1" value="'+esc(r[1])+'" placeholder="What happens"><button class="xbtn" data-del="'+i+'">✕</button></div>').join("");
+ $("timeList").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{state.timeline[+inp.dataset.i][+inp.dataset.f]=inp.value;save();renderPreview()});
+ $("timeList").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{state.timeline.splice(+b.dataset.del,1);refreshEditors();save();renderPreview()});
+ $("priceList").innerHTML=state.pricing.map((p,i)=>'<div class="priceline"><input data-i="'+i+'" data-f="0" value="'+esc(p[0])+'" placeholder="Item"><input data-i="'+i+'" data-f="1" type="number" min="0" value="'+esc(p[1])+'" title="Quantity"><input data-i="'+i+'" data-f="2" type="number" min="0" value="'+esc(p[2])+'" title="Rate ₹"><button class="xbtn" data-del="'+i+'">✕</button></div>').join("");
+ $("priceList").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{state.pricing[+inp.dataset.i][+inp.dataset.f]=inp.dataset.f==="0"?inp.value:+inp.value;save();renderPreview()});
+ $("priceList").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{state.pricing.splice(+b.dataset.del,1);refreshEditors();save();renderPreview()});
+}
+const FIELDS={f_brand:"brand",f_contact:"contact",f_client:"client",f_business:"business",f_title:"title",f_intro:"intro",f_date:"date",f_valid:"valid",f_discount:"discount",f_tax:"tax",f_advance:"advance",f_currency:"currency",f_terms:"terms"};
+function syncInputs(){Object.entries(FIELDS).forEach(([id,k])=>$(id).value=state[k])}
+Object.entries(FIELDS).forEach(([id,k])=>$(id).addEventListener("input",e=>{state[k]=e.target.value;save();renderPreview()}));
+$("addScope").onclick=()=>{state.scope.push("");refreshEditors();save()};
+$("addDel").onclick=()=>{state.deliverables.push("");refreshEditors();save()};
+$("addTime").onclick=()=>{state.timeline.push(["",""]);refreshEditors();save()};
+$("addPrice").onclick=()=>{state.pricing.push(["New item",1,0]);refreshEditors();save();renderPreview()};
+$("sampleBtn").onclick=()=>{state=structuredClone(SAMPLE);syncInputs();refreshEditors();save();renderPreview();toast("Sample proposal restored")};
+$("printBtn").onclick=()=>window.print();
+function asText(){
+ const t=totals();const L=[];
+ L.push(state.brand.toUpperCase(),"",state.title,"Prepared for: "+state.client+(state.business?", "+state.business:""),"Date: "+fmtDate(state.date)+" · Valid for "+state.valid+" days","Contact: "+state.contact,"",
+ "INTRODUCTION",state.intro,"","SCOPE OF WORK",...state.scope.filter(Boolean).map(s=>"• "+s),"",
+ "DELIVERABLES",...state.deliverables.filter(Boolean).map(s=>"• "+s),"",
+ "TIMELINE",...state.timeline.filter(r=>r[0]||r[1]).map(r=>"• "+r[0]+": "+r[1]),"",
+ "INVESTMENT",...state.pricing.filter(p=>p[0]).map(p=>"• "+p[0]+" × "+p[1]+" — "+money((+p[1]||0)*(+p[2]||0))));
+ if(t.disc)L.push("Discount ("+state.discount+"%): − "+money(t.disc));
+ if(t.taxed)L.push("Tax ("+state.tax+"%): + "+money(t.taxed));
+ L.push("TOTAL: "+money(t.total),"Advance to start ("+state.advance+"%): "+money(t.advance),"",
+ "TERMS",...state.terms.split("\n").filter(Boolean).map(s=>"• "+s),"",
+ "— "+state.brand);
+ return L.join("\n");
+}
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(asText());toast("Proposal copied — WhatsApp/email mein paste karo")}catch(e){toast("Copy blocked by browser — use Print/PDF")}};
+// Drafts
+function getDrafts(){try{return JSON.parse(localStorage.getItem("ez-proposal-drafts"))||[]}catch(e){return[]}}
+function renderDrafts(){
+ const d=getDrafts();
+ $("draftList").innerHTML=d.length?d.map((x,i)=>'<div class="draft"><div><b>'+esc(x.name)+'</b><div class="hint">'+esc(x.savedAt)+'</div></div><span><button data-load="'+i+'">Load</button> <button data-del="'+i+'">Delete</button></span></div>').join(""):'<p class="hint">No drafts saved yet.</p>';
+ $("draftList").querySelectorAll("[data-load]").forEach(b=>b.onclick=()=>{state=structuredClone(getDrafts()[+b.dataset.load].data);syncInputs();refreshEditors();save();renderPreview();toast("Draft loaded")});
+ $("draftList").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const arr=getDrafts();arr.splice(+b.dataset.del,1);localStorage.setItem("ez-proposal-drafts",JSON.stringify(arr));renderDrafts();toast("Draft deleted")});
+}
+$("saveDraft").onclick=()=>{
+ const arr=getDrafts();
+ arr.unshift({name:(state.client||"Client")+" — "+(state.title||"Proposal").slice(0,40),savedAt:new Date().toLocaleString("en-IN"),data:structuredClone(state)});
+ localStorage.setItem("ez-proposal-drafts",JSON.stringify(arr.slice(0,20)));
+ renderDrafts();toast("Draft saved 💾");
+};
+syncInputs();refreshEditors();renderPreview();renderDrafts();
+</script></body></html>
